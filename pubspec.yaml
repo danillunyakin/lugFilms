@@ -1,0 +1,57 @@
+name: movie_rating
+description: "Курсова робота: застосунок для ведення персонального рейтингу фільмів."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # База даних SQLite
+  sqflite: ^2.3.3
+  path: ^1.9.0
+  # Шлях до папки застосунку (для збереження постерів)
+  path_provider: ^2.1.4
+  # Вибір фото з галереї / камери
+  image_picker: ^1.1.2
+  # Збереження сесії (хто залогінений)
+  shared_preferences: ^2.3.2
+  # Хешування пароля
+  crypto: ^3.0.5
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  # Генерація іконки застосунку
+  flutter_launcher_icons: ^0.14.1
+  # Генерація нативного splash screen
+  flutter_native_splash: ^2.4.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/splash/
+
+# ---------- Іконка застосунку ----------
+# Команда: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: false
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#2A1A4A"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+
+# ---------- Нативний splash screen ----------
+# Команда: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#1E1433"
+  image: assets/splash/splash_logo.png
+  android_12:
+    color: "#1E1433"
+    image: assets/splash/splash_logo_android12.png
+  ios: false
+  web: false
